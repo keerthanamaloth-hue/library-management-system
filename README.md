@@ -35,10 +35,10 @@ EnggBookHub is a full-stack web application designed for engineering students to
 │   ├── login.html         # Portal role gateway
 │   ├── manage_books.html  # Book registration system
 │   ├── manage_users.html  # Student credential records
-│   ├── signup.html        
+│   ├── signup.html
 │   └── student-dashboard.html # Student searching and discovery view
 ├── .gitignore             # Shields local node_modules & environment keys
-└── package.json           
+└── package.json
 ```
 
 ---
@@ -48,13 +48,13 @@ EnggBookHub is a full-stack web application designed for engineering students to
 1. **The Gateway (`home.html`)**: Users land on the homepage to explore resources. Clicking **Borrow Book** or **Return Book** routes them directly to the access wall.
 2. **Role Selection (`login.html`)**: A secure credential wall equipped with a dropdown selector forcing authorization as either a **Student** or an **Admin**.
 3. **Student Discovery Portal (`student-dashboard.html`)**:
-   * **Dashboard Tab**: Real-time lookup filtering allowing students to query materials by title, book ID, or academic subject, plus dropdown filters mapping engineering branches (*Computer Science, Electronics, Mechanical, Civil, Electrical, AI & DS*).
-   * **My Books Tab**: A personalized accountability grid tracking currently checked-out materials by **Book Id**, **Borrow Date**, **Due Date**, **Status**, and **Overdue** alerts.
+   - **Dashboard Tab**: Real-time lookup filtering allowing students to query materials by title, book ID, or academic subject, plus dropdown filters mapping engineering branches (*Computer Science, Electronics, Mechanical, Civil, Electrical, AI & DS*).
+   - **My Books Tab**: A personalized accountability grid tracking currently checked-out materials by **Book Id**, **Borrow Date**, **Due Date**, **Status**, and **Overdue** alerts.
 4. **Admin Core Operations (`admin-dashboard.html`)**:
-   * **Live Counters**: Real-time analytical tiles displaying **Total Books**, **Total Users**, and **Books Issued** pulled from the MySQL database engine.
-   * **Inventory Control (`manage_books.html`)**: Split-pane interface allowing administrators to add physical entries (`Book ID`, `Title`, `Author`, `Quantity`, `Department`) alongside a live table tracking all available library materials.
-   * **User Accountability (`manage_users.html`)**: High-visibility data roster showing registered profiles, contact details, and their active borrowed count.
-   * **Transaction Auditing (`issue_return.html`)**: Direct input terminal requiring operational IDs (`User ID`, `Book ID`) to successfully manage book drop-offs and process item balances.
+   - **Live Counters**: Real-time analytical tiles displaying **Total Books**, **Total Users**, and **Books Issued** pulled from the MySQL database engine.
+   - **Inventory Control (`manage_books.html`)**: Split-pane interface allowing administrators to add physical entries (`Book ID`, `Title`, `Author`, `Quantity`, `Department`) alongside a live table tracking all available library materials.
+   - **User Accountability (`manage_users.html`)**: High-visibility data roster showing registered profiles, contact details, and their active borrowed count.
+   - **Transaction Auditing (`issue_return.html`)**: Direct input terminal requiring operational IDs (`User ID`, `Book ID`) to successfully manage book drop-offs and process item balances.
 
 ---
 
@@ -63,18 +63,22 @@ EnggBookHub is a full-stack web application designed for engineering students to
 Follow these directions to spin up the local service pipeline on your desktop:
 
 ### 1. Prerequisites
+
 Ensure your device has these runtimes ready:
-* **Node.js** (LTS build recommended)
-* **MySQL Server & MySQL Workbench** 
+- **Node.js** (LTS build recommended)
+- **MySQL Server & MySQL Workbench**
 
 ### 2. Grab the Workspace
+
 ```bash
-git clone https://github.com
-cd  EnggBookHub
+git clone https://github.com/varalaxmi07/-EnggBookHub.git
+cd ./-EnggBookHub
 ```
 
 ### 3. Establish Local Secrets
+
 Create a file named `.env` directly in your `backend/` directory to configure runtime variables safely:
+
 ```text
 PORT=5000
 DB_HOST=localhost
@@ -85,23 +89,30 @@ JWT_SECRET=your_jwt_signing_token
 ```
 
 ### 4. Build Environment Assets
+
 Open your system terminal inside the backend directory to compile required dependency chains:
+
 ```bash
 cd backend
 npm install
 ```
 
 ### 5. Initialize the Database using MySQL Workbench
+
 1. Launch **MySQL Workbench** and connect to your local instance.
 2. Open a new SQL tab and create your library database schema.
 3. Run your table definition scripts (`CREATE TABLE` commands) for users, books, and transactions.
 
 ### 6. Start the Engine
+
 Kick off the Node backend pipeline:
+
 ```bash
 node index.js
 ```
+
 The server listener will initialize on port `5000`.
 
 ### 7. Interact with the Client
+
 Navigate into your local `frontend/` folder using your system file manager and double-click **`home.html`** to run the interface locally within any standard web browser.
